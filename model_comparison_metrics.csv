@@ -1,0 +1,4 @@
+﻿Model,Train_Interactions_Available,Model_Train_Interactions,Model_Train_Items,Training_Time_Sec,Evaluation_Time_Sec,RMSE,MAE,Precision@10,Recall@10,NDCG@10,HitRate@10,GridSearch_Time_Sec,TopK_Evaluated_Users,TopK_Candidate_Catalog_Items,TopK_Candidate_Items_Min,TopK_Candidate_Items_Mean,TopK_Candidate_Items_Max,TopK_Relevance_Threshold,TopK_K,TopK_Evaluation_Time_Sec
+Baseline (Popularity),1350269,1350269,61207,0.238842,0.078014,1.138788,0.841779,0.009,0.044205,0.031192,0.09,,300,4995,4913,4988.366667,4994,4.0,10,13.67031
+KNN Basic (70k Train Sample),1350269,70000,4995,0.301554,1.456452,1.146784,0.899224,0.000333,0.001667,0.000681,0.003333,,300,4995,4913,4988.366667,4994,4.0,10,13.67031
+SVD (Temporal Train + CV),1350269,1350269,61207,16.584766,1.729094,1.086467,0.817318,0.000333,0.003333,0.001111,0.003333,208.528661,300,4995,4913,4988.366667,4994,4.0,10,13.67031

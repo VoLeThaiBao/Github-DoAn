@@ -1,0 +1,47 @@
+BÁO CÁO TÓM TẮT THỰC NGHIỆM RECOMMENDER SYSTEM
+=================================================================
+
+Nguồn reviews: reviews.json.gz
+Nguồn metadata: meta_Electronics.json.gz
+
+1. DỮ LIỆU VÀ TEMPORAL SPLIT
+Tổng tương tác hợp lệ: 1,689,188
+Train: 1,350,269 (79.94%)
+Test: 338,919 (20.06%)
+Timestamp cutoff UTC: 2014-01-02T00:00:00+00:00
+Train max timestamp: 1388534400
+Test min timestamp: 1388620800
+Users Train: 183,490
+Items Train: 61,207
+
+2. KNN
+KNN interactions used: 70,000
+KNN trained users: 54,209
+KNN trained items: 4,995
+KNN item cap: 5,000
+
+3. TOP-K EVALUATION
+Top-K candidate scope: all_knn_supported_items_not_rated_in_train
+Full application Train catalog: 61,207
+Top-K candidate catalog: 4,995
+Top-K evaluated users: 300
+Relevance threshold: Rating >= 4.0
+Top-K K: 10
+Negative sampling: Disabled
+Candidate definition: All KNN-supported items not rated by user in Train
+Candidate items per user - Minimum: 4,913
+Candidate items per user - Mean: 4988.37
+Candidate items per user - Maximum: 4,994
+Top-K evaluation seconds: 13.67
+
+4. GRIDSEARCHCV / SVD
+GridSearchCV folds: 3
+GridSearchCV seconds: 208.53
+Best SVD params: {"n_factors": 50, "n_epochs": 20, "lr_all": 0.005, "reg_all": 0.05}
+
+5. KIỂM TRA DỮ LIỆU
+lines_read: 1,689,188
+malformed: 0
+missing_required: 0
+invalid_rating: 0
+exact_duplicates_removed: 0
