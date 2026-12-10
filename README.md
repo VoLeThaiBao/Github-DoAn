@@ -22,6 +22,7 @@ Các thành phần chính được đưa lên GitHub:
 | `model_metadata.json` | Thông tin lần huấn luyện và cấu hình đánh giá |
 | `best_svd_model.txt` | Bản ghi dạng văn bản về tham số/thông tin mô hình; **không phải** tệp mô hình để nạp chạy |
 | `eda_summary.txt` | Bản tóm tắt thống kê và thực nghiệm |
+| `sample_user_ids.txt` | Danh sách User ID mẫu đã xuất hiện trong Trainset, dùng để thử nghiệm chức năng gợi ý cá nhân hóa |
 | `README.md` | Tài liệu hướng dẫn này |
 
 ### Các tệp được lưu riêng, không commit lên GitHub
@@ -32,7 +33,7 @@ Các thành phần chính được đưa lên GitHub:
 | `meta_Electronics.json.gz` | Dataset metadata gốc, dung lượng lớn. Tải từ cùng nguồn và đặt cạnh `train_recommender.py` khi huấn luyện lại. |
 | `best_svd_model.joblib` | Mô hình SVD nhị phân, dung lượng vượt giới hạn GitHub thông thường. Tệp được tạo lại khi chạy pipeline huấn luyện; `best_svd_model.txt` không thể thay thế tệp này. |
 
-Các thư mục/tệp phụ như `.venv/`, `.pytest_cache/`, `__pycache__/`, `.ipynb_checkpoints/`, `legacy_artifacts/` và `sample_user_ids.txt` không phải thành phần bắt buộc để cài đặt hoặc chạy ứng dụng nên không được đưa vào repository.
+Các thư mục/tệp phụ như `.venv/`, `.pytest_cache/`, `__pycache__/`, `.ipynb_checkpoints/` và `legacy_artifacts/` không phải thành phần bắt buộc để cài đặt hoặc chạy ứng dụng nên không được đưa vào repository.
 
 ## 2. Dataset đầu vào
 
@@ -49,7 +50,23 @@ Sau khi tải, đặt hai tệp trực tiếp trong thư mục dự án, cùng c
 
 Các trường review cần có: `reviewerID`, `asin`, `overall`, `unixReviewTime`. Metadata cần có `asin`, `title`; `brand` và `categories` được đọc bổ sung nếu có.
 
-**Nếu chỉ muốn kiểm tra giao diện mà không huấn luyện lại:** cần có thêm tệp `best_svd_model.joblib` được cung cấp riêng. Nếu chưa có tệp này, thực hiện các bước tải dataset và huấn luyện tại Mục 4 để tạo mô hình. Ứng dụng không thể dùng `best_svd_model.txt` thay cho mô hình `.joblib`.
+### Danh sách User ID mẫu
+
+Tệp `sample_user_ids.txt` chứa các User ID đã xuất hiện trong Trainset của mô hình SVD. Những người dùng này đã có lịch sử đánh giá trong dữ liệu huấn luyện, do đó có thể được sử dụng để kiểm tra chức năng gợi ý sản phẩm cá nhân hóa.
+
+Cách sử dụng:
+
+1. Mở tệp `sample_user_ids.txt` trên GitHub hoặc tải về máy.
+2. Chọn một User ID bất kỳ trong danh sách.
+3. Sao chép User ID và nhập vào ô User ID trên giao diện Streamlit.
+4. Chọn số lượng sản phẩm Top-K và nhấn nút "Gợi ý sản phẩm".
+5. Hệ thống kiểm tra User ID trong Trainset, sử dụng SVD để dự đoán điểm đánh giá và hiển thị danh sách sản phẩm được cá nhân hóa.
+
+Tệp này chỉ đóng vai trò danh sách tham khảo để lựa chọn người dùng khi demo; ứng dụng không tự động đọc danh sách từ `sample_user_ids.txt`. Người dùng nhập User ID trực tiếp trên giao diện.
+
+Khi thay đổi dataset hoặc huấn luyện lại mô hình trên một Trainset khác, cần kiểm tra và cập nhật danh sách User ID để bảo đảm các ID mẫu vẫn tồn tại trong mô hình đang sử dụng.
+
+**Nếu chỉ muốn kiểm tra giao diện mà không huấn luyện lại:** cần có thêm tệp `best_svd_model.joblib` được cung cấp riêng. Nếu chưa có tệp này, thực hiện các bước tải dataset và huấn luyện tại Mục 4 để tạo mô hình. Ứng dụng không thể dùng `best_svd_model.txt` thay cho tệp `.joblib`.
 
 ## 3. Môi trường
 
@@ -111,6 +128,8 @@ streamlit run app.py
 - Người dùng chưa có trong Train: dùng Popularity Baseline.
 - Khu vực khám phá dùng tên “Sản phẩm ít lượt đánh giá”, không gọi đó là sản phẩm mới ra mắt vì dataset hiện tại không cung cấp trường ngày ra mắt đáng tin cậy.
 - Thời gian tạo danh sách gợi ý SVD được đo và hiển thị trong ứng dụng.
+
+Để thử chức năng cá nhân hóa, có thể lấy User ID từ `sample_user_ids.txt`. Để thử chức năng User Cold-Start, nhập một User ID không xuất hiện trong Trainset.
 
 ## 6. Kiểm thử
 
